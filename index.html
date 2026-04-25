@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador do Nosso Futuro ❤️</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Starfield -->
+  <div id="starfield"></div>
+
+  <!-- Music toggle -->
+  <button id="music-toggle" title="Música" onclick="toggleMusic()">🎵</button>
+
+  <!-- Easter egg hint -->
+  <div id="easter-hint">♡ dica: o coração guarda segredos</div>
+
+  <!-- Main App -->
+  <div id="app">
+
+    <!-- ====== TITLE SCREEN ====== -->
+    <div id="screen-title" class="screen active">
+      <div class="card">
+        <div class="arcade-dots">
+          <div class="arcade-dot"></div>
+          <div class="arcade-dot"></div>
+          <div class="arcade-dot"></div>
+        </div>
+        <div class="pixel-badge">✦ edição especial ✦</div>
+        <span id="title-heart" onclick="easterEggClick()" title="Clique aqui...">❤️</span>
+        <h1 class="game-title">Simulador do<br>Nosso Futuro</h1>
+        <p class="game-subtitle">uma história que só nós dois podemos escrever</p>
+        <div class="divider"></div>
+        <p class="player-name-display">para <span style="color:var(--rose)">o amor da minha vida</span>, com todo o meu
+          amor 🌹</p>
+        <button class="btn-primary" onclick="startGame()">
+          <span>Começar nossa história</span>
+          <span>→</span>
+        </button>
+        <p class="text-muted" style="margin-top:20px; font-size:9px;">5 fases · escolhas que importam · um futuro real
+        </p>
+      </div>
+    </div>
+
+    <!-- ====== PHASE SCREENS (1–5) ====== -->
+    <div id="screen-phase" class="screen">
+      <div class="card">
+        <div class="arcade-dots">
+          <div class="arcade-dot"></div>
+          <div class="arcade-dot"></div>
+          <div class="arcade-dot"></div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="progress-text">Fase 1 de 5</span>
+            <span id="progress-percent">20%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width:20%"></div>
+          </div>
+        </div>
+
+        <div class="phase-header">
+          <span class="phase-tag" id="phase-tag">Fase 1</span>
+          <span class="phase-title" id="phase-title">Início</span>
+        </div>
+
+        <p class="question-text" id="question-text">Carregando...</p>
+
+        <div class="choices-grid" id="choices-grid"></div>
+
+        <div class="response-panel" id="response-panel">
+          <span class="response-icon" id="response-icon">💭</span>
+          <p class="response-text" id="response-text"></p>
+          <div class="response-next">
+            <button class="btn-primary" id="next-btn" onclick="nextPhase()">
+              <span id="next-btn-text">Próxima fase</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== FINAL SCREEN ====== -->
+    <div id="screen-final" class="screen">
+      <div class="card">
+        <div class="arcade-dots">
+          <div class="arcade-dot"></div>
+          <div class="arcade-dot"></div>
+          <div class="arcade-dot"></div>
+        </div>
+        <span class="final-emoji">🌟</span>
+        <h2 class="final-title">O Nosso Futuro</h2>
+        <p class="final-subtitle">desenhado pelas suas próprias mãos</p>
+        <div class="divider"></div>
+
+        <div class="choices-summary">
+          <h3>✦ O que você escolheu ✦</h3>
+          <div id="summary-items"></div>
+        </div>
+
+        <p class="final-message" id="final-message"></p>
+
+        <div class="divider"></div>
+        <button class="btn-primary" onclick="restartGame()" style="width:100%;justify-content:center;">
+          <span>Jogar de novo</span>
+          <span>↺</span>
+        </button>
+        <p class="text-muted" style="margin-top:14px; text-align:center; font-size:9px;">feito com amor 🌹 por quem te
+          ama</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Easter Egg Overlay -->
+  <div id="easter-overlay">
+    <div class="easter-card">
+      <span class="easter-icon">🔐</span>
+      <p class="easter-title">Segredo Desbloqueado</p>
+      <div class="divider"></div>
+      <p class="easter-text" id="easter-text">...</p>
+      <button class="easter-close" onclick="closeEaster()">✦ Guardar no coração</button>
+    </div>
+  </div>
+
+  <!-- Audio (Web Audio API — geração procedural) -->
+  <audio id="audio-game" loop src="./music/música01.mp3" preload="auto"></audio>
+
+
+  <script src="script.js"></script>
+</body>
+
+</html>

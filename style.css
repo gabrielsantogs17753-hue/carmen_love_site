@@ -1,0 +1,827 @@
+ /* =========================================
+   CSS VARIABLES & RESET
+   ========================================= */
+ :root {
+     --rose: #ff6b8a;
+     --rose-light: #ffb3c6;
+     --rose-dark: #c94074;
+     --blush: #ffe4ec;
+     --mauve: #9d4edd;
+     --mauve-soft: #c77dff;
+     --cream: #fff8f0;
+     --velvet: #2d0a1f;
+     --gold: #f4c430;
+     --glow: rgba(255, 107, 138, 0.35);
+     --font-title: 'Playfair Display', serif;
+     --font-mono: 'Space Mono', monospace;
+     --font-hand: 'Dancing Script', cursive;
+ }
+
+ *,
+ *::before,
+ *::after {
+     box-sizing: border-box;
+     margin: 0;
+     padding: 0;
+ }
+
+ html,
+ body {
+     width: 100%;
+     min-height: 100vh;
+     background: var(--velvet);
+     font-family: var(--font-mono);
+     overflow-x: hidden;
+     cursor: default;
+ }
+
+ /* =========================================
+   STARFIELD BACKGROUND
+   ========================================= */
+ #starfield {
+     position: fixed;
+     inset: 0;
+     z-index: 0;
+     pointer-events: none;
+     overflow: hidden;
+ }
+
+ .star {
+     position: absolute;
+     border-radius: 50%;
+     background: white;
+     animation: twinkle var(--dur) ease-in-out infinite;
+     opacity: 0;
+ }
+
+ @keyframes twinkle {
+
+     0%,
+     100% {
+         opacity: 0;
+         transform: scale(0.5);
+     }
+
+     50% {
+         opacity: var(--op);
+         transform: scale(1);
+     }
+ }
+
+ /* Floating hearts */
+ .float-heart {
+     position: fixed;
+     font-size: var(--sz);
+     animation: floatUp var(--spd) ease-in forwards;
+     pointer-events: none;
+     z-index: 9999;
+     opacity: 0;
+ }
+
+ @keyframes floatUp {
+     0% {
+         opacity: 1;
+         transform: translateY(0) rotate(0deg) scale(1);
+     }
+
+     100% {
+         opacity: 0;
+         transform: translateY(-220px) rotate(30deg) scale(1.4);
+     }
+ }
+
+ /* Pixel grid overlay — retro feel */
+ body::before {
+     content: '';
+     position: fixed;
+     inset: 0;
+     z-index: 1;
+     background-image: linear-gradient(rgba(255, 255, 255, .015) 1px, transparent 1px),
+         linear-gradient(90deg, rgba(255, 255, 255, .015) 1px, transparent 1px);
+     background-size: 24px 24px;
+     pointer-events: none;
+ }
+
+ /* =========================================
+   MAIN WRAPPER / SCREENS
+   ========================================= */
+ #app {
+     position: relative;
+     z-index: 2;
+     min-height: 100vh;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     padding: 16px;
+ }
+
+ .screen {
+     display: none;
+     width: 100%;
+     max-width: 680px;
+     animation: screenIn .6s cubic-bezier(.23, 1.01, .32, 1) both;
+ }
+
+ .screen.active {
+     display: block;
+ }
+
+ @keyframes screenIn {
+     from {
+         opacity: 0;
+         transform: translateY(32px) scale(.97);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0) scale(1);
+     }
+ }
+
+ @keyframes screenOut {
+     from {
+         opacity: 1;
+         transform: translateY(0) scale(1);
+     }
+
+     to {
+         opacity: 0;
+         transform: translateY(-24px) scale(.97);
+     }
+ }
+
+ /* =========================================
+   CARD (shared panel)
+   ========================================= */
+ .card {
+     background: linear-gradient(145deg, rgba(45, 10, 31, .92), rgba(20, 4, 14, .96));
+     border: 1.5px solid rgba(255, 107, 138, .25);
+     border-radius: 20px;
+     padding: 40px 36px;
+     box-shadow:
+         0 0 0 1px rgba(255, 107, 138, .08),
+         0 8px 60px rgba(0, 0, 0, .6),
+         0 0 80px rgba(157, 78, 221, .08),
+         inset 0 1px 0 rgba(255, 255, 255, .06);
+     backdrop-filter: blur(8px);
+ }
+
+ /* corner decorations */
+ .card::before,
+ .card::after {
+     content: '✦';
+     position: absolute;
+     color: rgba(255, 107, 138, .3);
+     font-size: 14px;
+ }
+
+ .card::before {
+     top: 14px;
+     left: 18px;
+ }
+
+ .card::after {
+     bottom: 14px;
+     right: 18px;
+ }
+
+ .card {
+     position: relative;
+ }
+
+ /* =========================================
+   TITLE SCREEN
+   ========================================= */
+ #screen-title {
+     text-align: center;
+ }
+
+ #screen-title .card {
+     padding: 56px 40px;
+ }
+
+ .pixel-badge {
+     display: inline-block;
+     font-family: var(--font-mono);
+     font-size: 10px;
+     letter-spacing: 3px;
+     text-transform: uppercase;
+     color: var(--rose);
+     border: 1px solid rgba(255, 107, 138, .4);
+     padding: 4px 12px;
+     border-radius: 4px;
+     margin-bottom: 24px;
+     background: rgba(255, 107, 138, .06);
+ }
+
+ .game-title {
+     font-family: var(--font-title);
+     font-size: clamp(2rem, 6vw, 3.2rem);
+     font-style: italic;
+     color: var(--cream);
+     line-height: 1.15;
+     margin-bottom: 8px;
+     text-shadow: 0 0 40px var(--glow);
+ }
+
+ .game-subtitle {
+     font-family: var(--font-hand);
+     font-size: clamp(1.3rem, 4vw, 1.8rem);
+     color: var(--rose-light);
+     margin-bottom: 32px;
+ }
+
+ /* big heart — easter egg target */
+ #title-heart {
+     display: block;
+     font-size: 64px;
+     margin: 0 auto 28px;
+     line-height: 1;
+     cursor: pointer;
+     transition: transform .2s;
+     filter: drop-shadow(0 0 18px var(--glow));
+     user-select: none;
+     animation: heartbeat 2.4s ease-in-out infinite;
+ }
+
+ #title-heart:hover {
+     transform: scale(1.12);
+ }
+
+ @keyframes heartbeat {
+
+     0%,
+     100% {
+         transform: scale(1);
+     }
+
+     14% {
+         transform: scale(1.15);
+     }
+
+     28% {
+         transform: scale(1);
+     }
+
+     42% {
+         transform: scale(1.08);
+     }
+
+     56% {
+         transform: scale(1);
+     }
+ }
+
+ .player-name-display {
+     font-family: var(--font-hand);
+     font-size: 1.4rem;
+     color: var(--mauve-soft);
+     margin-bottom: 40px;
+     opacity: .9;
+ }
+
+ /* =========================================
+   BUTTONS
+   ========================================= */
+ .btn-primary {
+     display: inline-flex;
+     align-items: center;
+     gap: 10px;
+     background: linear-gradient(135deg, var(--rose-dark), var(--rose));
+     color: white;
+     border: none;
+     border-radius: 50px;
+     padding: 16px 40px;
+     font-family: var(--font-mono);
+     font-size: 14px;
+     font-weight: 700;
+     letter-spacing: 1.5px;
+     text-transform: uppercase;
+     cursor: pointer;
+     box-shadow: 0 4px 24px rgba(201, 64, 116, .45), 0 0 0 0 rgba(201, 64, 116, .4);
+     transition: all .3s;
+     position: relative;
+     overflow: hidden;
+ }
+
+ .btn-primary::after {
+     content: '';
+     position: absolute;
+     inset: 0;
+     background: linear-gradient(135deg, rgba(255, 255, 255, .15), transparent);
+     opacity: 0;
+     transition: opacity .3s;
+ }
+
+ .btn-primary:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 8px 32px rgba(201, 64, 116, .55), 0 0 0 6px rgba(201, 64, 116, .12);
+ }
+
+ .btn-primary:hover::after {
+     opacity: 1;
+ }
+
+ .btn-primary:active {
+     transform: translateY(0);
+ }
+
+ /* Choice buttons */
+ .choice-btn {
+     display: flex;
+     align-items: flex-start;
+     gap: 14px;
+     width: 100%;
+     background: rgba(255, 255, 255, .04);
+     border: 1.5px solid rgba(255, 107, 138, .15);
+     border-radius: 14px;
+     padding: 16px 20px;
+     color: var(--cream);
+     font-family: var(--font-mono);
+     font-size: 13px;
+     line-height: 1.5;
+     cursor: pointer;
+     text-align: left;
+     transition: all .25s;
+     position: relative;
+     overflow: hidden;
+ }
+
+ .choice-btn::before {
+     content: '';
+     position: absolute;
+     inset: 0;
+     background: linear-gradient(135deg, rgba(255, 107, 138, .12), rgba(157, 78, 221, .08));
+     opacity: 0;
+     transition: opacity .25s;
+ }
+
+ .choice-btn:hover {
+     border-color: rgba(255, 107, 138, .5);
+     transform: translateX(4px);
+     box-shadow: 0 4px 20px rgba(255, 107, 138, .12);
+ }
+
+ .choice-btn:hover::before {
+     opacity: 1;
+ }
+
+ .choice-btn.chosen {
+     border-color: var(--rose);
+     background: rgba(255, 107, 138, .12);
+     box-shadow: 0 0 0 1px rgba(255, 107, 138, .3), 0 4px 20px rgba(255, 107, 138, .18);
+ }
+
+ .choice-emoji {
+     font-size: 22px;
+     line-height: 1.1;
+     flex-shrink: 0;
+ }
+
+ .choice-text {
+     flex: 1;
+ }
+
+ .choice-label {
+     font-size: 12px;
+     color: rgba(255, 107, 138, .6);
+     font-family: var(--font-mono);
+     font-weight: 700;
+     letter-spacing: 2px;
+     display: block;
+     margin-bottom: 2px;
+ }
+
+ /* =========================================
+   PHASE / QUESTION SCREEN
+   ========================================= */
+ .phase-header {
+     display: flex;
+     align-items: center;
+     gap: 12px;
+     margin-bottom: 28px;
+ }
+
+ .phase-tag {
+     font-family: var(--font-mono);
+     font-size: 10px;
+     letter-spacing: 2.5px;
+     text-transform: uppercase;
+     color: var(--rose);
+     background: rgba(255, 107, 138, .1);
+     border: 1px solid rgba(255, 107, 138, .25);
+     padding: 5px 10px;
+     border-radius: 6px;
+     flex-shrink: 0;
+ }
+
+ .phase-title {
+     font-family: var(--font-title);
+     font-style: italic;
+     color: rgba(255, 255, 255, .5);
+     font-size: 14px;
+ }
+
+ .question-text {
+     font-family: var(--font-title);
+     font-size: clamp(1.3rem, 3.5vw, 1.75rem);
+     color: var(--cream);
+     line-height: 1.3;
+     margin-bottom: 28px;
+     text-shadow: 0 2px 20px rgba(255, 107, 138, .2);
+ }
+
+ .choices-grid {
+     display: flex;
+     flex-direction: column;
+     gap: 10px;
+     margin-bottom: 24px;
+ }
+
+ /* =========================================
+   RESPONSE PANEL
+   ========================================= */
+ .response-panel {
+     display: none;
+     background: linear-gradient(135deg, rgba(157, 78, 221, .12), rgba(255, 107, 138, .08));
+     border: 1px solid rgba(157, 78, 221, .3);
+     border-radius: 14px;
+     padding: 24px;
+     margin-top: 16px;
+     animation: responseSlide .5s cubic-bezier(.23, 1.01, .32, 1) both;
+ }
+
+ .response-panel.visible {
+     display: block;
+ }
+
+ @keyframes responseSlide {
+     from {
+         opacity: 0;
+         transform: translateY(12px);
+     }
+
+     to {
+         opacity: 1;
+         transform: translateY(0);
+     }
+ }
+
+ .response-icon {
+     font-size: 28px;
+     margin-bottom: 10px;
+     display: block;
+ }
+
+ .response-text {
+     font-family: var(--font-title);
+     font-style: italic;
+     font-size: clamp(1rem, 2.5vw, 1.15rem);
+     color: var(--cream);
+     line-height: 1.65;
+     margin-bottom: 18px;
+ }
+
+ .response-next {
+     display: flex;
+     justify-content: flex-end;
+ }
+
+ /* =========================================
+   PROGRESS BAR
+   ========================================= */
+ .progress-wrap {
+     margin-bottom: 28px;
+ }
+
+ .progress-label {
+     display: flex;
+     justify-content: space-between;
+     font-size: 10px;
+     letter-spacing: 2px;
+     text-transform: uppercase;
+     color: rgba(255, 255, 255, .3);
+     margin-bottom: 8px;
+ }
+
+ .progress-bar {
+     height: 4px;
+     background: rgba(255, 255, 255, .08);
+     border-radius: 99px;
+     overflow: hidden;
+ }
+
+ .progress-fill {
+     height: 100%;
+     background: linear-gradient(90deg, var(--rose-dark), var(--rose-light));
+     border-radius: 99px;
+     transition: width .6s cubic-bezier(.23, 1.01, .32, 1);
+     box-shadow: 0 0 8px var(--rose);
+ }
+
+ /* =========================================
+   FINAL SCREEN
+   ========================================= */
+ #screen-final .card {
+     text-align: center;
+ }
+
+ .final-emoji {
+     font-size: 60px;
+     margin-bottom: 16px;
+     display: block;
+ }
+
+ .final-title {
+     font-family: var(--font-title);
+     font-size: clamp(1.6rem, 5vw, 2.4rem);
+     color: var(--cream);
+     font-style: italic;
+     margin-bottom: 8px;
+     text-shadow: 0 0 40px var(--glow);
+ }
+
+ .final-subtitle {
+     font-family: var(--font-hand);
+     font-size: 1.3rem;
+     color: var(--rose-light);
+     margin-bottom: 32px;
+ }
+
+ .choices-summary {
+     background: rgba(255, 255, 255, .03);
+     border: 1px solid rgba(255, 107, 138, .12);
+     border-radius: 14px;
+     padding: 20px;
+     margin-bottom: 28px;
+     text-align: left;
+ }
+
+ .choices-summary h3 {
+     font-size: 10px;
+     letter-spacing: 3px;
+     text-transform: uppercase;
+     color: rgba(255, 107, 138, .7);
+     margin-bottom: 14px;
+ }
+
+ .summary-item {
+     display: flex;
+     gap: 10px;
+     align-items: flex-start;
+     margin-bottom: 10px;
+     font-size: 12.5px;
+     color: rgba(255, 255, 255, .7);
+     line-height: 1.5;
+ }
+
+ .summary-item:last-child {
+     margin-bottom: 0;
+ }
+
+ .summary-phase {
+     color: var(--mauve-soft);
+     font-weight: 700;
+     min-width: 70px;
+     flex-shrink: 0;
+     font-size: 11px;
+     letter-spacing: .5px;
+     padding-top: 1px;
+ }
+
+ .final-message {
+     font-family: var(--font-title);
+     font-style: italic;
+     font-size: clamp(1.05rem, 3vw, 1.25rem);
+     color: var(--cream);
+     line-height: 1.7;
+     margin-bottom: 36px;
+     text-shadow: 0 1px 20px rgba(255, 107, 138, .2);
+ }
+
+ /* =========================================
+   EASTER EGG OVERLAY
+   ========================================= */
+ #easter-overlay {
+     display: none;
+     position: fixed;
+     inset: 0;
+     z-index: 1000;
+     background: rgba(10, 2, 8, .92);
+     backdrop-filter: blur(10px);
+     align-items: center;
+     justify-content: center;
+     padding: 24px;
+     animation: fadeIn .4s ease both;
+ }
+
+ #easter-overlay.visible {
+     display: flex;
+ }
+
+ @keyframes fadeIn {
+     from {
+         opacity: 0;
+     }
+
+     to {
+         opacity: 1;
+     }
+ }
+
+ .easter-card {
+     max-width: 520px;
+     width: 100%;
+     background: linear-gradient(145deg, rgba(45, 10, 31, .98), rgba(30, 5, 20, .99));
+     border: 1.5px solid rgba(157, 78, 221, .4);
+     border-radius: 22px;
+     padding: 48px 40px;
+     text-align: center;
+     box-shadow: 0 0 80px rgba(157, 78, 221, .3), 0 0 0 1px rgba(157, 78, 221, .1);
+     animation: easterSlide .5s cubic-bezier(.23, 1.01, .32, 1) both;
+ }
+
+ @keyframes easterSlide {
+     from {
+         opacity: 0;
+         transform: scale(.9);
+     }
+
+     to {
+         opacity: 1;
+         transform: scale(1);
+     }
+ }
+
+ .easter-icon {
+     font-size: 56px;
+     margin-bottom: 20px;
+     display: block;
+ }
+
+ .easter-title {
+     font-family: var(--font-hand);
+     font-size: 1.8rem;
+     color: var(--mauve-soft);
+     margin-bottom: 20px;
+ }
+
+ .easter-text {
+     font-family: var(--font-title);
+     font-style: italic;
+     font-size: 1.05rem;
+     color: var(--cream);
+     line-height: 1.75;
+     margin-bottom: 28px;
+ }
+
+ .easter-close {
+     display: inline-flex;
+     align-items: center;
+     gap: 8px;
+     background: rgba(157, 78, 221, .15);
+     border: 1px solid rgba(157, 78, 221, .35);
+     color: var(--mauve-soft);
+     padding: 10px 24px;
+     border-radius: 50px;
+     font-family: var(--font-mono);
+     font-size: 12px;
+     font-weight: 700;
+     letter-spacing: 1.5px;
+     text-transform: uppercase;
+     cursor: pointer;
+     transition: all .25s;
+ }
+
+ .easter-close:hover {
+     background: rgba(157, 78, 221, .25);
+     box-shadow: 0 4px 20px rgba(157, 78, 221, .2);
+ }
+
+ /* =========================================
+   ARCADE DECORATIONS
+   ========================================= */
+ .arcade-dots {
+     display: flex;
+     gap: 6px;
+     margin-bottom: 16px;
+ }
+
+ .arcade-dot {
+     width: 8px;
+     height: 8px;
+     border-radius: 50%;
+ }
+
+ .arcade-dot:nth-child(1) {
+     background: #ff5f57;
+ }
+
+ .arcade-dot:nth-child(2) {
+     background: #febc2e;
+ }
+
+ .arcade-dot:nth-child(3) {
+     background: #28c840;
+ }
+
+ /* Scanline overlay on card */
+ .card::after {
+     content: '';
+     position: absolute;
+     inset: 0;
+     background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0, 0, 0, .04) 3px, rgba(0, 0, 0, .04) 4px);
+     pointer-events: none;
+     border-radius: 20px;
+     z-index: -1;
+ }
+
+ /* Music toggle */
+ #music-toggle {
+     position: fixed;
+     top: 16px;
+     right: 16px;
+     z-index: 100;
+     background: rgba(255, 255, 255, .06);
+     border: 1px solid rgba(255, 255, 255, .1);
+     border-radius: 50%;
+     width: 40px;
+     height: 40px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     cursor: pointer;
+     font-size: 18px;
+     transition: all .25s;
+     color: white;
+ }
+
+ #music-toggle:hover {
+     background: rgba(255, 107, 138, .15);
+     border-color: rgba(255, 107, 138, .3);
+ }
+
+ /* Easter egg hint (barely visible) */
+ #easter-hint {
+     position: fixed;
+     bottom: 12px;
+     left: 12px;
+     font-size: 8px;
+     letter-spacing: 1px;
+     color: rgba(255, 255, 255, .06);
+     font-family: var(--font-mono);
+     z-index: 100;
+     transition: color .3s;
+     pointer-events: none;
+     user-select: none;
+ }
+
+ /* =========================================
+   RESPONSIVE
+   ========================================= */
+ @media (max-width: 500px) {
+     .card {
+         padding: 28px 20px;
+     }
+
+     #screen-title .card {
+         padding: 40px 24px;
+     }
+
+     .choice-btn {
+         padding: 14px 16px;
+     }
+
+     .easter-card {
+         padding: 36px 24px;
+     }
+ }
+
+ /* =========================================
+   MISC UTILITIES
+   ========================================= */
+ .divider {
+     height: 1px;
+     background: linear-gradient(90deg, transparent, rgba(255, 107, 138, .2), transparent);
+     margin: 24px 0;
+ }
+
+ .text-muted {
+     font-size: 11px;
+     color: rgba(255, 255, 255, .3);
+     letter-spacing: 1.5px;
+     text-transform: uppercase;
+ }
+
+ /* Loading dots (unused but kept for future) */
+ @keyframes blink {
+
+     0%,
+     100% {
+         opacity: 0;
+     }
+
+     50% {
+         opacity: 1;
+     }
+ }
